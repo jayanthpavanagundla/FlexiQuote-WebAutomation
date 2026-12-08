@@ -35,7 +35,7 @@ test.describe("ORM Integration AHON", () => {
     invoiceTab = new InvoiceTab(page);
     ormTab = new OrmTab(page);
 
-    await page.goto("v2/");
+    await page.goto("v2/", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/v2\/$/);
   });
 

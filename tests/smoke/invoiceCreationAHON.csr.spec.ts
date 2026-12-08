@@ -34,7 +34,7 @@ test.describe("Invoice for AH-ON Quotes", () => {
     // A retry runs in a fresh worker (module variables reset), so reload from disk
     quoteNumber ??= loadState<string>(QUOTE_KEY)!;
 
-    await page.goto("v2/");
+    await page.goto("v2/", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/v2\/$/);
   });
 
