@@ -14,7 +14,7 @@ export class QuotingTab extends BasePage {
     super(page);
 
     // Quoting Navbar
-    this.quotingTab = page.getByText("Quoting");
+    this.quotingTab = this.page.getByRole('link', { name: 'edit_document Quoting' });
     this.vehicleSectionsTab = this.page.locator("li", {hasText: "Vehicle Sections"});
     this.manualSectionsTab = this.page.locator("li", {hasText: "Manual Quote"});
     this.templatesTab = this.page.locator("li", { hasText: "Templates" });
