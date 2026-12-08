@@ -139,7 +139,7 @@ test.describe("Listing Preview", () => {
     await subNavBarPage.openPreview();
     await subNavBarPage.clickOkButton();
     await subNavBarPage.verifyPrintPreviewTitle();
-    await subNavBarPage.verifyPdfLoadedAndNoError("rptQuoteDollarHour",SUBREPORT_ERROR);
+    await subNavBarPage.verifyPdfLoadedAndNoError(["rptQuoteDollarHour", "rptQuoteDollarHourAdditionals"],SUBREPORT_ERROR);
   });
 
   test("Specific Due In and Due Out Listing Preview", async ({ page }) => {

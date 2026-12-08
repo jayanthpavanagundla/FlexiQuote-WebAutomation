@@ -1,0 +1,55 @@
+Address: 123 George Street, 
+SYDNEY NSW 2000 
+Phone No: +61 491 570 159 
+Email: partscheck@aus.edu 
+ABN: 899 8323 3838
+PartsCheck
+TOTAL LABOUR =$0.00
+Owner :David Alaba
+Address :
+ 
+Atten :Kuldeep Yadav
+Insurer :Insurance Australia Limited
+Address :
+ 
+ABN :11000016722
+        Quoted By : John Doe
+        Date In : 09/12/2026
+        Date to Complete : 11/12/2026
+        Policy : 
+        Claim No :CLX3QJE6VB
+Email : test123@gmail.com                                                 Insurer Email : swann.motor.claims@swanninsurance.com.au
+Home :                   Mobile : 49495844                  Fax :                    Insurer Phone :  
+Make : FORD
+Model : Capri
+Cylinders : 
+Year : 1 / 2010
+V.I.N. : 
+Schedule No. : 
+Colour : BLACK
+Paint Group: M1   P Code:
+        Registration : RL8ZW5PPP
+        Body : 2 DOORS
+        Transmission : T
+        Km :  922,001        
+Parts TypePart No.Qty      Price   Markup
+539L/H HEADLAMP 
+BRACKET
+NewNot Available145.126.88$52.00
+511R/H CRUSH CANS 44444NewNot Available158.138.87$67.00
+NOC
+ODE
+Extra PartNewNot Available118.832.87$21.70
+$122.08$18.62
+TOTAL PARTS =$140.70
+                             SUB-TOTAL   $140.70
+     GST   $14.07
+        Signed : ---------------------------------------------                  GRAND TOTAL  $154.77
+Quote Footer: We thank you for this opportunity to submit an estimate and all work is fully guaranteed.Unfortunately parts 
+prices are beyond our control & subject to supplier invoice. Estimate is based on external inspection. Further internal 
+damage could result in additional costs.
+ESTIMATE NO. 42186
+ESTIMATE
+DATE  : 08/12/2026
+Copyright © 2024 PartsCheck. All rights reserved.
+PAGE 1
