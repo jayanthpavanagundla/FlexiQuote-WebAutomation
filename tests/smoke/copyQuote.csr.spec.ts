@@ -31,7 +31,7 @@ test.describe("Copy Quote", () => {
         // A failed test restarts the worker (module variables reset), so reload from disk
         quoteNumber ??= loadState<string>(QUOTE_KEY)!;
 
-        await page.goto("v2/");
+        await page.goto("v2/", { waitUntil: "domcontentloaded" });
         await expect(page).toHaveURL(/\/v2\/$/);
     });
 

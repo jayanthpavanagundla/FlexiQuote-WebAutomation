@@ -1,4 +1,4 @@
-import { type Page, type Locator } from "@playwright/test";
+import { expect, type Page, type Locator } from "@playwright/test";
 import { step } from "allure-js-commons";
 import { BasePage } from "../Base/BasePage.js";
 
@@ -22,18 +22,44 @@ export class LoginPage extends BasePage {
     this.companySearch = page.locator("#csr-company");
   }
 
+  // fill() puts the typed value in the step name, which Allure and the HTML
+  // report publish. evaluate() does not report its arguments.
+  private async fillSecret(label: string, field: Locator, value: string) {
+    await step(`Fill "${label}"`, async () => {
+      await expect(field).toBeEditable();
+      await field.evaluate((input: HTMLInputElement, text) => {
+        // Native setter + events, so the page's framework sees the change
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")!.set!;
+        input.focus();
+        setter.call(input, text);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }, value);
+    });
+  }
+
+  // A locator built from the company name would show it in the click step
+  private async selectCompany(companyName: string) {
+    const options = this.page.locator(".autocomplete .dropdown-menu [role=button]");
+    await expect.poll(
+      () =>
+        options.evaluateAll((buttons, name) => {
+          const match = buttons.find((b) => b.textContent?.trim() === name);
+          (match as HTMLElement | undefined)?.click();
+          return Boolean(match);
+        }, companyName),{ message: "Select Company" },
+      )
+    .toBe(true);
+  }
+
   private async handleProceedModal() {
     await this.proceedButton.click({ timeout: 5000 }).catch(() => {});
   }
 
-  private async fillAndSubmit(
-    companyId: string,
-    username: string,
-    password: string,
-  ) {
-    await this.companyId.fill(companyId);
-    await this.username.fill(username);
-    await this.password.fill(password);
+  private async fillAndSubmit(companyId: string,username: string,password: string,) {
+    await this.fillSecret("Company ID", this.companyId, companyId);
+    await this.fillSecret("Username", this.username, username);
+    await this.fillSecret("Password", this.password, password);
     await this.signInButton.click();
     await this.handleProceedModal();
   }
@@ -60,16 +86,13 @@ export class LoginPage extends BasePage {
   }
 
   async loginAsCsr(username: string, password: string, companyName: string) {
-    await step(`Sign in as CSR — ${companyName}`, async () => {
+    await step("Sign in as CSR", async () => {
       await this.navigate("SignInCsr.aspx");
-      await this.username.fill(username);
-      await this.password.fill(password);
+      await this.fillSecret("Username", this.username, username);
+      await this.fillSecret("Password", this.password, password);
       await this.nextButton.click();
-      await this.companySearch.fill(companyName);
-      await this.page
-        .locator(".autocomplete .dropdown-menu")
-        .getByRole("button", { name: companyName, exact: true })
-        .click();
+      await this.fillSecret("Company", this.companySearch, companyName);
+      await this.selectCompany(companyName);
       await this.signInButton.click();
       await this.handleProceedModal();
     });

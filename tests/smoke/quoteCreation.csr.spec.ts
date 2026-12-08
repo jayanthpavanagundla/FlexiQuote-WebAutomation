@@ -28,7 +28,7 @@ test.describe("Quote Creation Flow and Validation", () => {
 
     quoteNumber ??= loadState<string>(QUOTE_KEY)!;
 
-    await page.goto("v2/");
+    await page.goto("v2/", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/v2\/$/);
   });
 

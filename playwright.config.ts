@@ -42,6 +42,12 @@ if (missing.length) {
   );
 }
 
+// Failure snapshots (error-context.md) can include sign-in field values
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = "1";
+
+// Traces and screenshots record credentials, so sign-in setups keep none
+const noCapture = { trace: "off", screenshot: "off" } as const;
+
 type BrowserName = "chromium" | "firefox" | "webkit";
 const validBrowsers: readonly BrowserName[] = ["chromium", "firefox", "webkit"];
 const browserName = (process.env.BROWSER || "chromium") as BrowserName;
@@ -63,21 +69,25 @@ export default defineConfig({
       name: "csr-setup",
       testDir: "./auth-setup",
       testMatch: /auth\.csr\.setup\.ts/,
+      use: noCapture,
     },
     {
       name: "user-setup",
       testDir: "./auth-setup",
       testMatch: /auth\.user\.setup\.ts/,
+      use: noCapture,
     },
     {
       name: "admin-setup",
       testDir: "./auth-setup",
       testMatch: /auth\.admin\.setup\.ts/,
+      use: noCapture,
     },
     {
       name: "super-setup",
       testDir: "./auth-setup",
       testMatch: /auth\.super\.setup\.ts/,
+      use: noCapture,
     },
     // CSR specs (filenames ending in .csr.spec.ts) — use CSR session
     {
@@ -125,7 +135,8 @@ export default defineConfig({
     baseURL: process.env.BASE_URL,
     viewport: { width: 1400, height: 800 },
     browserName,
-    trace: "retain-on-failure",
+    // Traces hold session cookies and page data. To debug locally, set PW_TRACE=1.
+    trace: process.env.PW_TRACE ? "retain-on-failure" : "off",
     screenshot: "only-on-failure",
     video: "off",
     permissions: ["geolocation"],

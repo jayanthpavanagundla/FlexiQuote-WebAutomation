@@ -19,7 +19,7 @@ test.describe("Listing Preview", () => {
     subNavBarPage = new SubNavBarPage(page);
 
     // Start at the FlexiQuote dashboard
-    await page.goto("v2/");
+    await page.goto("v2/", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/v2\/$/);
   });
 
